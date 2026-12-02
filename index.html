@@ -1,0 +1,533 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>هنرستان من</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Tahoma;
+    background: #f5f0e6;
+    color: #1e3b2f;
+    line-height: 2;
+}
+
+/* سربرگ */
+header {
+    background: linear-gradient(135deg,#1e3b2f,#7f8c6a);
+    text-align: center;
+    padding: 30px;
+    color: #f5f0e6;
+    width: 100%;
+    height: 331px;
+    justify-content: center;
+    align-items: center;
+	display: flex;
+	background-image: url("hatami_banner_1280x331.jpg")
+}
+
+header h1 {
+    font-size: 30px;
+}
+
+/* چیدمان اصلی */
+.container {
+    display: flex;
+    gap: 20px;
+    padding: 25px;
+    align-items: stretch;
+}
+
+/* منوی سمت راست */
+nav {
+    width: 230px;
+    min-width: 230px;
+    background: #1e3b2f;
+    padding: 20px;
+    border-radius: 15px;
+}
+
+nav h3 {
+    text-align: center;
+    color: #c8b48a;
+    margin-bottom: 15px;
+}
+
+nav a {
+    display: block;
+    text-decoration: none;
+    color: #1e3b2f;
+    padding: 12px;
+    margin: 8px 0;
+    background: #f5f0e6;
+    border-radius: 10px;
+    transition: 0.3s;
+}
+
+nav a:hover,
+nav a.active {
+    background: #c8b48a;
+    color: #1e3b2f;
+    transform: translateX(-4px);
+}
+
+/* محتوای وسط */
+main {
+    flex: 1;
+    background: #fffdf8;
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 3px 12px #c8b48a66;
+    min-height: 400px;
+}
+
+.page {
+    display: none;
+}
+
+.page.active {
+    display: block;
+}
+
+h2 {
+    color: #1e3b2f;
+    margin-bottom: 15px;
+}
+
+/* کارت ها */
+.card {
+    background: #e5e8dc;
+    padding: 20px;
+    margin: 12px 0;
+    border-radius: 12px;
+    color: #1e3b2f;
+    border-right: 4px solid #7f8c6a;
+}
+
+.card:nth-child(even) {
+    background: #f5f0e6;
+}
+
+.card h3 {
+    color: #1e3b2f;
+}
+
+/* گالری */
+.gallery {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+ 
+.gallery img {
+    width: 30%;
+    min-width: 150px;
+    height: 150px;
+    object-fit: cover;
+    border-radius: 12px;
+    border: 3px solid #c8b48a;
+    transition: 0.3s;
+}
+
+.gallery img:hover {
+    transform: scale(1.04);
+}
+
+/* فوتر */
+footer {
+    background: #1e3b2f;
+    text-align: center;
+    padding: 25px;
+    color: #f5f0e6;
+    margin-top: 20px;
+}
+
+/* صفحه اصلی */
+.hero {
+    background: linear-gradient(135deg,#1e3b2f,#7f8c6a);
+    padding: 35px 25px;
+    border-radius: 20px;
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.hero h2 {
+    color: #f5f0e6;
+    font-size: 27px;
+    margin-bottom: 15px;
+}
+
+.hero p {
+    color: #f5f0e6;
+    font-size: 16px;
+}
+
+.hero-icon {
+    font-size: 55px;
+    margin-bottom: 10px;
+}
+
+.home-title {
+    color: #1e3b2f;
+    margin: 25px 0 15px;
+    border-right: 5px solid #c8b48a;
+    padding-right: 12px;
+}
+
+.welcome-text {
+    background: #f5f0e6;
+    padding: 20px;
+    border-radius: 15px;
+    text-align: justify;
+    margin-bottom: 20px;
+    color: #1e3b2f;
+}
+
+.home-cards {
+    display: grid;
+    grid-template-columns: repeat(2,1fr);
+    gap: 15px;
+    margin: 20px 0;
+}
+
+.home-box {
+    padding: 20px 12px;
+    border-radius: 15px;
+    text-align: center;
+    transition: .3s;
+}
+
+.home-box:hover {
+    transform: translateY(-5px);
+}
+
+.home-box:nth-child(1) {
+    background: #e5e8dc;
+}
+
+.home-box:nth-child(2) {
+    background: #f5f0e6;
+}
+
+.home-box:nth-child(3) {
+    background: #e3e8df;
+}
+
+.home-box:nth-child(4) {
+    background: #eee5d3;
+}
+
+.home-box .emoji {
+    font-size: 35px;
+}
+
+.home-box h3 {
+    color: #1e3b2f;
+    margin: 8px 0;
+}
+
+.home-box p {
+    font-size: 14px;
+    color: #52604c;
+}
+
+.home-message {
+    background: linear-gradient(120deg,#1e3b2f,#7f8c6a);
+    padding: 25px;
+    border-radius: 18px;
+    text-align: center;
+    margin-top: 25px;
+    color: #f5f0e6;
+}
+
+.home-message h3 {
+    margin-bottom: 10px;
+    color: #c8b48a;
+}
+
+
+.home-highlight {
+    background: #e5e8dc;
+    border-radius: 15px;
+    padding: 20px;
+    margin-top: 20px;
+    color: #1e3b2f;
+}
+
+/* صفحه معرفی هنرستان */
+#about p {
+    background: #f5f0e6;
+    padding: 18px;
+    border-radius: 12px;
+    margin: 15px 0;
+}
+
+/* صفحه تماس */
+#contact .card {
+    line-height: 2.5;
+}
+
+/* واکنش گرایی */
+@media(max-width:700px) {
+    .container {
+        flex-direction: column;
+        padding: 15px;
+    }
+
+    nav {
+        width: 100%;
+        min-width: 100%;
+    }
+
+    .gallery img {
+        width: 100%;
+    }
+}
+
+@media(max-width:500px) {
+    .home-cards {
+        grid-template-columns: 1fr;
+    }
+
+    .hero h2 {
+        font-size: 22px;
+    }
+
+    main {
+        padding: 18px;
+    }
+
+    header {
+        height: 250px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    
+</header>
+
+<div class="container">
+
+<nav>
+    <h3>منوی اصلی</h3>
+
+    <a href="#home" class="active" onclick="showPage('home',this)">🏠 صفحه اصلی</a>
+
+    <a href="#about" onclick="showPage('about',this)">🏫 معرفی هنرستان</a>
+
+    <a href="#fields" onclick="showPage('fields',this)">💻 معرفی رشته ها</a>
+
+    <a href="#gallery" onclick="showPage('gallery',this)">🖼 گالری تصاویر</a>
+
+    <a href="#education" onclick="showPage('education',this)">📚 آموزش</a>
+
+    <a href="#contact" onclick="showPage('contact',this)">📞 تماس با ما</a>
+</nav>
+
+<main>
+
+<!-- صفحه اصلی -->
+<section id="home" class="page active">
+
+    <div class="hero">
+        <div class="hero-icon">🌿🎓🌿</div>
+        <h2>به هنرستان حاتمی ورزنه خوش آمدید</h2>
+        <p>
+            جایی برای کشف استعدادها، پرورش خلاقیت
+            و ساختن آینده‌ای روشن‌تر
+        </p>
+    </div>
+
+    <h2 class="home-title">💚 درباره هنرستان ما</h2>
+
+    <div class="welcome-text">
+        هنرستان حاتمی ورزنه محیطی پویا و دوستانه برای
+        یادگیری، تجربه و شکوفایی استعدادهای دانش‌آموزان است.
+        در این مجموعه تلاش می‌کنیم با ترکیب علم، هنر و مهارت،
+        زمینه‌ای مناسب برای رشد و پیشرفت هنرجویان فراهم کنیم.
+
+        <br><br>
+
+        ما باور داریم هر دانش‌آموز استعداد ویژه‌ای دارد
+        و هنرستان فرصتی است تا این استعدادها شناخته شوند
+        و به مهارت‌هایی ارزشمند تبدیل گردند.
+    </div>
+
+    <h2 class="home-title">✨ چرا هنرستان را انتخاب کنیم؟</h2>
+
+    <div class="home-cards">
+
+        <div class="home-box">
+            <div class="emoji">💻</div>
+            <h3>یادگیری مهارت</h3>
+            <p>آشنایی با مهارت‌های کاربردی و تخصصی برای آینده.</p>
+        </div>
+
+        <div class="home-box">
+            <div class="emoji">🎨</div>
+            <h3>پرورش خلاقیت</h3>
+            <p>فرصتی برای نشان دادن استعدادها و خلق ایده‌های جدید.</p>
+        </div>
+
+        <div class="home-box">
+            <div class="emoji">📚</div>
+            <h3>آموزش کاربردی</h3>
+            <p>ترکیب آموزش‌های نظری با فعالیت‌های عملی و جذاب.</p>
+        </div>
+
+        <div class="home-box">
+            <div class="emoji">🚀</div>
+            <h3>آینده شغلی</h3>
+            <p>آمادگی برای ورود به بازار کار و ادامه تحصیل.</p>
+        </div>
+
+    </div>
+
+    <div class="home-message">
+        <h3>🌿 پیام ما به هنرجویان 🌿</h3>
+        <p>
+            به توانایی‌های خودت ایمان داشته باش!
+            <br>
+            برای آرزوهایت تلاش کن و از یادگیری نترس.
+            <br>
+            آینده از قدم‌هایی ساخته می‌شود که امروز برمی‌داری.
+        </p>
+        <br>
+        <h3>💛 آینده روشن، از تلاش امروز آغاز می‌شود 💛</h3>
+    </div>
+
+</section>
+
+<!-- معرفی هنرستان -->
+<section id="about" class="page">
+    <h2>🏫 هنرستان چیست؟</h2>
+
+    <p>
+        هنرستان حاتمی ورزنه رشته‌هایی مانند فتوگرافیک،
+        طراحی دوخت، حسابداری، تربیت کودک و کامپیوتر ارائه می‌دهد
+        و با برگزاری نمایشگاه‌ها و فعالیت‌های علمی،
+        فرصت مناسبی برای شکوفایی استعدادهای هنرجویان فراهم می‌کند.
+    </p>
+
+    <p>
+        در این وب‌سایت می‌توانید اطلاعات مربوط به رشته‌ها،
+        معرفی هنرستان، فعالیت‌ها و نمونه آثار هنرجویان را مشاهده کنید.
+    </p>
+
+    <p>
+        هدف هنرستان آماده کردن دانش‌آموزان برای ورود
+        به بازار کار و ادامه تحصیل است.
+    </p>
+</section>
+
+<!-- معرفی رشته ها -->
+<section id="fields" class="page">
+    <h2>💻 معرفی رشته ها</h2>
+
+    <div class="card">
+        <h3>کامپیوتر</h3>
+        <p>هنرجویان را با برنامه‌نویسی، طراحی سایت، نرم‌افزار و مهارت‌های فناوری اطلاعات آشنا می‌کند و زمینه ورود به دنیای تکنولوژی را فراهم می‌سازد.</p>
+    </div>
+
+    <div class="card">
+        <h3>گرافیک</h3>
+        <p>هنرجویان را با طراحی، تصویرسازی، ترکیب رنگ و خلق آثار هنری آشنا می‌کند و خلاقیت و مهارت‌های بصری آن‌ها را پرورش می‌دهد.</p>
+    </div>
+
+    <div class="card">
+        <h3>حسابداری</h3>
+        <p>به ثبت، بررسی و تحلیل امور مالی، درآمد و هزینه‌های شرکت‌ها و سازمان‌ها می‌پردازد و هدف آن مدیریت درست مسائل مالی است.</p>
+    </div>
+
+    <div class="card">
+        <h3>تربیت کودک</h3>
+        <p>به آموزش، پرورش و مراقبت از کودکان می‌پردازد و هدف آن رشد فکری، عاطفی، اجتماعی و جسمی کودکان است.</p>
+    </div>
+
+</section>
+
+<!-- گالری تصاویر -->
+<section id="gallery" class="page">
+    <h2>🖼 گالری تصاویر</h2>
+
+    <div class="gallery">
+        <img src="-2147483648_-229741.jpg" alt="کامپیوتر">
+
+        <img src="-2147483648_-229737.jpg" alt="آموزش">
+
+        <img src="-2147483648_-229729.jpg" alt="کار گروهی">
+    </div>
+</section>
+
+<!-- آموزش -->
+<section id="education" class="page">
+    <h2>📚 بخش آموزش</h2>
+
+    <p>در این قسمت با آموزش‌های مختلف کامپیوتر آشنا می‌شوید:</p>
+
+    <div class="card">آموزش مقدماتی HTML</div>
+    <div class="card">آموزش CSS و طراحی سایت</div>
+    <div class="card">آشنایی با برنامه‌نویسی</div>
+    <div class="card">آموزش کار با کامپیوتر</div>
+</section>
+
+<!-- تماس با ما -->
+<section id="contact" class="page">
+    <h2>📞 تماس با ما</h2>
+
+    <div class="card">
+        <p>📧 ایمیل: nadiakazemi06@gmail.com</p>
+        <p>📱 تلفن: 03146482251</p>
+        <p>📍 آدرس: اصفهان ورزنه بخش بن رود خیابان امام خمینی کوچه ی بیمارستان خیابان 17 شهریور پلاک 55</p>
+    </div>
+</section>
+
+</main>
+</div>
+
+<footer>
+    <p>🌿 طراحی شده توسط دانش آموز پایه یازدهم کامپیوتر 🌿</p>
+    <p>تمامی حقوق این سایت محفوظ است © 1405</p>
+</footer>
+
+<script>
+function showPage(pageId, element) {
+
+    let pages = document.querySelectorAll('.page');
+
+    pages.forEach(function(page) {
+        page.classList.remove('active');
+    });
+
+    document.getElementById(pageId).classList.add('active');
+
+    let links = document.querySelectorAll('nav a');
+
+    links.forEach(function(link) {
+        link.classList.remove('active');
+    });
+
+    element.classList.add('active');
+
+    window.scrollTo({
+        top: 0,
+        behavior: 'smooth'
+    });
+}
+</script>
+
+</body>
+</html>
